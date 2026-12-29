@@ -2,12 +2,12 @@
   <img src="assets/verispec_logo.svg" width="72%" alt="VeriSpec Logo" />
 </p>
 
-# VeriSpec: Hazard-Optimal, Soundly Decomposed, and Risk-Bounded Speculative Execution for Physical Robot-Use Agents 🚀
+# VeriSpec: Synchronized and Verified Speculative Execution for Robot-Use Agents 🚀
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b)](https://arxiv.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-This is the official project repository of the paper **VeriSpec: Hazard-Optimal, Soundly Decomposed, and Risk-Bounded Speculative Execution for Physical Robot-Use Agents** by **Yang Zhang, Songyuan Wu, Jihai Xu, Tingting Gong, and Jie Zhao** (*Boden AI*).
+This is the official project repository of the paper **VeriSpec: Synchronized and Verified Speculative Execution for Robot-Use Agents** by **Yang Zhang, Songyuan Wu, Jihai Xu, Tingting Gong, and Jie Zhao** (*Boden AI*).
 
 
 ## 💻 Code
@@ -85,7 +85,7 @@ If you find VeriSpec useful for your research, please star our project and cite 
 
 ```bibtex
 @article{zhang2026verispec,
-  title   = {VeriSpec: Hazard-Optimal, Soundly Decomposed, and Risk-Bounded Speculative Execution for Physical Robot-Use Agents},
+  title   = {VeriSpec: Synchronized and Verified Speculative Execution for Robot-Use Agents},
   author  = {Yang Zhang and Songyuan Wu and Jihai Xu and Tingting Gong and Jie Zhao},
   journal = {arXiv preprint},
   year    = {2026}

@@ -38,7 +38,7 @@
   <!-- Subtitle -->
   <text x="174" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
         font-size="16.5" font-weight="500" letter-spacing="0.4" fill="#CBD5E1">
-    Hazard-Optimal · Soundly Decomposed · Risk-Bounded Physical RUA Speculation
+    Synchronized and Verified Speculative Execution for Robot-Use Agents
   </text>
 
   <!-- Pill badge -->
