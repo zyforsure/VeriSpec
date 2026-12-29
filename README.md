@@ -7,7 +7,7 @@
 [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b)](https://arxiv.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-This is the official project repository of the paper **VeriSpec: Synchronized and Verified Speculative Execution for Robot-Use Agents** by **Yang Zhang, Songyuan Wu, Jihai Xu, Tingting Gong, and Jie Zhao** (*Boden AI*).
+This is the official project repository of the paper **VeriSpec: Synchronized and Verified Speculative Execution for Robot-Use Agents** by **Yang Zhang, Songyuan Wu, Jihai Xu, Tingting Gong, and Jie Zhao**.
 
 
 ## 💻 Code

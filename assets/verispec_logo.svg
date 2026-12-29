@@ -1,50 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" width="760" height="170">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 156" width="720" height="156">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E293B"/>
+      <stop offset="0%" stop-color="#F6F7FA"/>
+      <stop offset="100%" stop-color="#EEF3FA"/>
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="50%" stop-color="#818CF8"/>
-      <stop offset="100%" stop-color="#34D399"/>
-    </linearGradient>
-    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#2563EB"/>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#364F8C"/>
+      <stop offset="55%" stop-color="#6A52A2"/>
+      <stop offset="100%" stop-color="#2A8678"/>
     </linearGradient>
   </defs>
 
-  <rect x="6" y="6" width="748" height="158" rx="20" fill="url(#bgGrad)" stroke="#334155" stroke-width="2"/>
-  <rect x="26" y="142" width="708" height="4" rx="2" fill="url(#accentGrad)" opacity="0.85"/>
+  <rect x="6" y="6" width="708" height="144" rx="18" fill="url(#bgGrad)" stroke="#D4DCE8" stroke-width="2"/>
+  <rect x="28" y="132" width="664" height="3.5" rx="1.75" fill="url(#brandGrad)" opacity="0.8"/>
 
-  <!-- Emblem: Verified Shield + Hazard Curve -->
-  <g transform="translate(46, 30)">
-    <path d="M52 4 L96 20 V56 C96 84 76 102 52 110 C28 102 8 84 8 56 V20 Z"
-          fill="url(#shieldGrad)" fill-opacity="0.16" stroke="url(#shieldGrad)" stroke-width="3.2"/>
-    <!-- Hazard barrier vertical line -->
-    <line x1="52" y1="22" x2="52" y2="92" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3" opacity="0.75"/>
-    <!-- Speculative check trajectory -->
-    <path d="M24 62 L44 80 L80 38" fill="none" stroke="#34D399" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Node accents -->
-    <circle cx="24" cy="62" r="4" fill="#38BDF8"/>
-    <circle cx="80" cy="38" r="4.5" fill="#34D399"/>
+  <!-- Emblem matching paper Fig. 1 & header logo -->
+  <g transform="translate(56, 26)">
+    <path d="M48 4 L88 20 V54 C88 80 70 96 48 104 C26 96 8 80 8 54 V20 Z"
+          fill="#EEF5FD" stroke="#364F8C" stroke-width="3.6" stroke-linejoin="round"/>
+    <line x1="48" y1="20" x2="48" y2="88" stroke="#6A52A2" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <path d="M24 56 L42 74 L74 36" fill="none" stroke="#2A8678" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="56" r="4.5" fill="#3A6CA5"/>
+    <circle cx="74" cy="36" r="5" fill="#2A8678"/>
   </g>
 
   <!-- Wordmark -->
-  <text x="172" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-        font-size="62" font-weight="800" letter-spacing="-1.2" fill="#F8FAFC">Veri<tspan fill="url(#accentGrad)">Spec</tspan></text>
+  <text x="176" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="58" font-weight="800" letter-spacing="-1.0" fill="#364F8C">Veri<tspan fill="#2A8678">Spec</tspan></text>
 
   <!-- Subtitle -->
-  <text x="174" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-        font-size="16.5" font-weight="500" letter-spacing="0.4" fill="#CBD5E1">
+  <text x="178" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="16" font-weight="500" letter-spacing="0.2" fill="#5C6674">
     Synchronized and Verified Speculative Execution for Robot-Use Agents
   </text>
-
-  <!-- Pill badge -->
-  <g transform="translate(612, 34)">
-    <rect x="0" y="0" width="114" height="28" rx="14" fill="#1E293B" stroke="#34D399" stroke-width="1.5"/>
-    <circle cx="16" cy="14" r="4.5" fill="#34D399"/>
-    <text x="28" y="19" font-family="Inter, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#A7F3D0">BODEN AI</text>
-  </g>
 </svg>
