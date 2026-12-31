@@ -1,0 +1,19 @@
+NOTICE
+Copyright 2026 VeriSpec contributors
+
+This product includes software developed as a derivative work of:
+
+  ORA: Open Robot-Use Agents
+  Copyright the ORA authors
+  https://github.com/fast-rua/ORA
+  Licensed under the Apache License, Version 2.0
+
+The directories `code/ora/` and the file `code-core-touchpoints.diff` contain
+modifications and additions to ORA made for the VeriSpec experiments described
+in the accompanying manuscript. Those files are distributed under the terms of
+the Apache License, Version 2.0 (see LICENSE-APACHE-2.0.txt), and are subject
+to the same third-party licenses as the upstream ORA codebase they modify.
+
+All benchmark environments referenced by this code (LIBERO-Pro), and the
+speculative-execution framework being reproduced (SpecRUA), are the property of
+their respective authors and are not redistributed here.

@@ -1,0 +1,115 @@
+diff --git a/ora/agent/native/session.py b/ora/agent/native/session.py
+index b07ec65..7baaf60 100644
+--- a/ora/agent/native/session.py
++++ b/ora/agent/native/session.py
+@@ -61,6 +61,7 @@ from .gateway import NativeToolGateway, openai_tool_definitions
+ from .request_assembly import NativeRequestAssembler
+ from .engine import NativeSessionEngine
+ from .tool_loop import NativeTurnLoop, _arguments, _tool_error
++from .specrua import hooks as _specrua_hooks
+ from .session_manifest import SessionManifestWriter
+ from .operator_messages import NativeOperatorMessagesMixin
+ from .actual_snapshot import NativeActualSnapshotMixin
+@@ -1339,10 +1340,15 @@ class NativePlanner(NativeActualSnapshotMixin, NativeOperatorMessagesMixin):
+             assistant.setdefault("_source_event_ids", []).append(
+                 str(proposal_event["event_id"])
+             )
+-            try:
+-                result = dict(self.gateway.execute(name, args or {}))
+-            except Exception as exc:
+-                result = _tool_error(exc)
++            cached = _specrua_hooks.cached_read_result(self, name, args or {}, step)
++            if cached is not None:
++                result = cached
++            else:
++                try:
++                    result = dict(self.gateway.execute(name, args or {}))
++                except Exception as exc:
++                    result = _tool_error(exc)
++            _specrua_hooks.on_tool_result(self, name, args or {}, result, step)
+             records.append((call_id, proposal_event, name, result))
+ 
+         feedback = dict(self.gateway.finish_read_only_feedback_batch(
+diff --git a/ora/agent/native/tool_loop.py b/ora/agent/native/tool_loop.py
+index 36fabec..6579d4a 100644
+--- a/ora/agent/native/tool_loop.py
++++ b/ora/agent/native/tool_loop.py
+@@ -44,6 +44,7 @@ from .provider_reply import (
+     execution_tool_calls, reply_message, response_payload,
+ )
+ from .tool_arguments import _arguments, _tool_error  # noqa: F401  _arguments re-exported
++from .specrua import hooks as _specrua_hooks
+ from .tool_batch import (
+     BatchAdmission, EffectClassifier, ParsedCall, admit_tool_batch, parse_tool_calls,
+ )
+@@ -86,6 +87,7 @@ class NativeTurnLoop:
+             image_path=image_path, allow_reminder=allow_reminder,
+             terminal_lifecycle=terminal_lifecycle,
+         )
++        _specrua_hooks.on_observation(session, turn)
+         attempts = 0
+         while attempts < turn.call_limit:
+             if session.interrupted:
+@@ -111,6 +113,7 @@ class NativeTurnLoop:
+             session.call_sequence += 1
+             if not _record_context_sources(session, turn, projected, model_call_id):
+                 return turn_state.context_exhausted(attempts - 1)
++            _specrua_hooks.append_ready(session, projected, turn)
+             reply = _exchange(session, turn, projected, model_call_id)
+             if reply is None:  # the stop closed the provider mid-request
+                 return operator_interrupted(attempts)
+@@ -161,6 +164,7 @@ def _open_turn(
+         terminal_lifecycle=terminal_lifecycle,
+     )
+     session.messages.append(observation)
++    receipt_body = session.pending_receipt_body
+     session.pending_receipt = None
+     session.pending_receipt_body = None
+     observation_event = _append_observation_event(session, step, observation)
+@@ -174,6 +178,7 @@ def _open_turn(
+         call_limit=turn_state.call_limit(session.max_model_calls_per_observation, context),
+         allow_reminder=allow_reminder,
+         terminal_lifecycle=terminal_lifecycle,
++        receipt_body=receipt_body,
+     )
+ 
+ 
+@@ -531,6 +536,7 @@ def _run_tool_call(
+         session, turn, reply, admission, index, parsed_call,
+         call_id=call_id, proposal_event=proposal_event,
+     )
++    _specrua_hooks.on_tool_result(session, name, args, result, turn.step)
+     image_message = session._record_tool_result(
+         call_id=call_id,
+         model_call_id=reply.model_call_id,
+@@ -570,6 +576,10 @@ def _dispatch_tool_call(
+     )
+     if protocol_error is not None:
+         return _tool_error(protocol_error)
++    if effect == "read_only":
++        cached = _specrua_hooks.cached_read_result(session, name, args, turn.step)
++        if cached is not None:
++            return cached
+     try:
+         return dict(session.gateway.execute(
+             name,
+@@ -627,6 +637,7 @@ def _submit_action(
+     if not action_path.is_file():
+         raise PolicySessionError("successful mutation did not persist an action proposal")
+     action = json.loads(action_path.read_text(encoding="utf-8"))
++    _specrua_hooks.on_action_submit(session, action, turn)
+     action_ref = session.artifacts.put_json(action, kind="native_action_proposal")
+     action_event = session._append(
+         "action_proposed",
+diff --git a/ora/agent/native/turn_state.py b/ora/agent/native/turn_state.py
+index 825465e..8b3ef80 100644
+--- a/ora/agent/native/turn_state.py
++++ b/ora/agent/native/turn_state.py
+@@ -29,6 +29,7 @@ class Turn:
+     call_limit: int
+     allow_reminder: bool
+     terminal_lifecycle: bool
++    receipt_body: Mapping[str, Any] | None = None
+ 
+ 
+ @dataclass(frozen=True)
