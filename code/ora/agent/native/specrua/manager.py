@@ -900,6 +900,9 @@ class SpeculationManager:
                 continue
             text = str(args.get("text", ""))
             with self._lock:
+                # The cache belongs to the current observation, not to the worker's snapshot.
+                if task.cancelled or self._obs_step != step or self._action_submitted:
+                    return
                 if text and text not in self._historical_queries:
                     self._historical_queries.append(text)
                 key = ("vision_ground", args.get("camera"), text,
@@ -959,6 +962,8 @@ class SpeculationManager:
         # observation; launch it with the delivered object reference so the
         # target's later grasp_plan hits the finished prefetch.
         with self._lock:
+            if task.cancelled or self._obs_step != step or self._action_submitted:
+                return
             for ref in delivered_refs:
                 if ref and ref not in self._prefetched_refs:
                     self._maybe_prefetch_grasp_locked(ref, step, snapshot)
